@@ -30,7 +30,7 @@ createOrReplace
 			mode: import
 			source =
 					let
-						Source = Csv.Document(Web.Contents("https://raw.githubusercontent.com/Rumenco1221/powerbi-retail-kpi-semantic-model/main/data/DimStore.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+						Source = Csv.Document(Web.Contents("https://raw.githubusercontent.com/estela-oviedo-data/powerbi-retail-kpi-semantic-model/main/data/DimStore.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
 						Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
 						Typed = Table.TransformColumnTypes(Headers, {{"StoreKey", Int64.Type}, {"Store", type text}, {"Region", type text}, {"Country", type text}, {"Format", type text}}, "en-US")
 					in
@@ -66,7 +66,7 @@ createOrReplace
 			mode: import
 			source =
 					let
-						Source = Csv.Document(Web.Contents("https://raw.githubusercontent.com/Rumenco1221/powerbi-retail-kpi-semantic-model/main/data/DimProduct.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+						Source = Csv.Document(Web.Contents("https://raw.githubusercontent.com/estela-oviedo-data/powerbi-retail-kpi-semantic-model/main/data/DimProduct.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
 						Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
 						Typed = Table.TransformColumnTypes(Headers, {{"ProductKey", Int64.Type}, {"Product", type text}, {"Category", type text}, {"ListPrice", Currency.Type}, {"UnitCost", Currency.Type}}, "en-US")
 					in
@@ -92,7 +92,7 @@ createOrReplace
 			mode: import
 			source =
 					let
-						Source = Csv.Document(Web.Contents("https://raw.githubusercontent.com/Rumenco1221/powerbi-retail-kpi-semantic-model/main/data/DimCustomer.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+						Source = Csv.Document(Web.Contents("https://raw.githubusercontent.com/estela-oviedo-data/powerbi-retail-kpi-semantic-model/main/data/DimCustomer.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
 						Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
 						Typed = Table.TransformColumnTypes(Headers, {{"CustomerKey", Int64.Type}, {"Segment", type text}, {"AgeBand", type text}}, "en-US")
 					in
@@ -252,7 +252,7 @@ createOrReplace
 			mode: import
 			source =
 					let
-						Source = Csv.Document(Web.Contents("https://raw.githubusercontent.com/Rumenco1221/powerbi-retail-kpi-semantic-model/main/data/FactSales.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+						Source = Csv.Document(Web.Contents("https://raw.githubusercontent.com/estela-oviedo-data/powerbi-retail-kpi-semantic-model/main/data/FactSales.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
 						Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
 						Typed = Table.TransformColumnTypes(Headers, {{"OrderID", Int64.Type}, {"OrderDate", type date}, {"StoreKey", Int64.Type}, {"ProductKey", Int64.Type}, {"CustomerKey", Int64.Type}, {"Quantity", Int64.Type}, {"UnitPrice", Currency.Type}, {"UnitCost", Currency.Type}, {"Discount", type number}}, "en-US")
 					in
